@@ -2,7 +2,7 @@
   "name": "75 Hard Tracker",
   "short_name": "75 HARD",
   "description": "Track your 75 Hard challenge — habits, journal, and progress.",
-  "start_url": "/75hard/index.html",
+  "start_url": "/75-hard/index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0a0a0a",
