@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>75 HARD</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#00ff88">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="75 HARD">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+/* ── RESET & ROOT ───────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:       #0a0a0a;
+  --surface:  #111111;
+  --surface2: #1a1a1a;
+  --border:   #2a2a2a;
+  --border2:  #333333;
+  --text:     #f0f0f0;
+  --muted:    #666666;
+  --accent:   #00ff88;
+  --accent2:  #00cc6a;
+  --danger:   #ff3b3b;
+  --warn:     #ffaa00;
+  --mono:     'Space Mono', monospace;
+  --display:  'Bebas Neue', sans-serif;
+}
+
+html, body {
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 14px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCROLLBAR ────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 2px; }
+
+/* ── LAYOUT ───────────────────────────────── */
+#app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── HEADER ───────────────────────────────── */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  border-bottom: 2px solid var(--border2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+}
+.header-logo {
+  font-family: var(--display);
+  font-size: 2rem;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  line-height: 1;
+}
+.header-day {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-align: right;
+  letter-spacing: 0.1em;
+}
+.header-day span {
+  display: block;
+  font-size: 1.4rem;
+  font-family: var(--display);
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+
+/* ── NAV TABS ─────────────────────────────── */
+.tab-nav {
+  display: flex;
+  border-bottom: 2px solid var(--border2);
+}
+.tab-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -2px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.9rem 0.5rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ── MAIN CONTENT ─────────────────────────── */
+.view {
+  flex: 1;
+  padding: 1.5rem;
+  max-width: 700px;
+  width: 100%;
+  margin: 0 auto;
+  animation: fadeIn 0.2s ease;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── ONBOARDING ───────────────────────────── */
+.onboard-step { display: none; }
+.onboard-step.active { display: block; }
+
+.step-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.step-title {
+  font-family: var(--display);
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  letter-spacing: 0.05em;
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.step-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+/* ── FORMS ────────────────────────────────── */
+.field {
+  margin-bottom: 1rem;
+}
+.field label {
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.4rem;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0;
+  outline: none;
+  transition: border-color 0.15s;
+  resize: vertical;
+}
+.field input:focus,
+.field textarea:focus {
+  border-color: var(--accent);
+}
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--muted);
+}
+
+/* habit fields grid */
+.habit-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.habit-field-row {
+  display: flex;
+  align-items: stretch;
+  border: 1px solid var(--border2);
+  border-bottom: none;
+}
+.habit-field-row:last-child { border-bottom: 1px solid var(--border2); }
+.habit-num {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  min-height: 48px;
+  background: var(--surface2);
+  border-right: 1px solid var(--border2);
+  font-family: var(--display);
+  font-size: 1.2rem;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.habit-field-row input {
+  border: none;
+  background: var(--surface);
+  padding: 0.75rem 1rem;
+  flex: 1;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+  color: var(--text);
+  outline: none;
+}
+.habit-field-row input:focus {
+  background: var(--surface2);
+}
+.habit-field-row.filled .habit-num { color: var(--accent); }
+
+/* goal fields */
+.goal-habit-block {
+  margin-bottom: 1.5rem;
+  border: 1px solid var(--border2);
+}
+.goal-habit-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 1rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+}
+.goal-habit-num {
+  font-family: var(--display);
+  font-size: 1rem;
+  color: var(--accent);
+  min-width: 20px;
+}
+.goal-habit-name {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: 0.05em;
+}
+.goal-habit-block textarea {
+  width: 100%;
+  background: var(--surface);
+  border: none;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  padding: 0.75rem 1rem;
+  outline: none;
+  resize: vertical;
+  min-height: 70px;
+}
+.goal-habit-block textarea:focus { background: var(--surface2); }
+
+/* ── BUTTONS ──────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.85rem 2rem;
+  border: 2px solid var(--accent);
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.btn:hover {
+  background: var(--accent);
+  color: var(--bg);
+}
+.btn:disabled {
+  border-color: var(--border2);
+  color: var(--muted);
+  cursor: not-allowed;
+}
+.btn:disabled:hover { background: transparent; color: var(--muted); }
+.btn-ghost {
+  border-color: var(--border2);
+  color: var(--muted);
+}
+.btn-ghost:hover { border-color: var(--text); color: var(--text); background: transparent; }
+.btn-danger {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.btn-danger:hover { background: var(--danger); color: var(--bg); }
+
+/* ── TODAY VIEW ───────────────────────────── */
+.today-header {
+  margin-bottom: 1.5rem;
+}
+.today-date {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+}
+.today-title {
+  font-family: var(--display);
+  font-size: 3rem;
+  letter-spacing: 0.05em;
+  line-height: 1;
+}
+.today-title span { color: var(--accent); }
+
+.completion-bar-wrap {
+  margin: 1.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.completion-bar {
+  flex: 1;
+  height: 4px;
+  background: var(--border2);
+  position: relative;
+}
+.completion-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.completion-pct {
+  font-family: var(--display);
+  font-size: 1.4rem;
+  color: var(--accent);
+  min-width: 50px;
+  text-align: right;
+}
+
+/* habit checklist */
+.habit-list { margin-bottom: 2rem; }
+.habit-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--border2);
+  border-bottom: none;
+  cursor: pointer;
+  transition: background 0.1s;
+  user-select: none;
+}
+.habit-item:last-child { border-bottom: 1px solid var(--border2); }
+.habit-item:hover { background: var(--surface); }
+.habit-item.done { background: var(--surface); }
+
+.habit-check {
+  width: 22px; height: 22px;
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+  font-size: 0.7rem;
+}
+.habit-item.done .habit-check {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--bg);
+}
+.habit-item-name {
+  flex: 1;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+}
+.habit-item.done .habit-item-name {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.habit-item-goal {
+  font-size: 0.68rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+  font-weight: 400;
+}
+
+/* journal */
+.journal-section {
+  margin-top: 2rem;
+}
+.section-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--border);
+}
+.journal-fields { display: flex; flex-direction: column; gap: 1rem; }
+
+/* ── PROGRESS VIEW ────────────────────────── */
+.progress-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border2);
+  border: 1px solid var(--border2);
+  margin-bottom: 2rem;
+}
+.stat-box {
+  background: var(--surface);
+  padding: 1.25rem 1rem;
+  text-align: center;
+}
+.stat-value {
+  font-family: var(--display);
+  font-size: 2.5rem;
+  color: var(--accent);
+  line-height: 1;
+}
+.stat-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+/* 75-day grid */
+.grid-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+.day-grid {
+  display: grid;
+  grid-template-columns: repeat(15, 1fr);
+  gap: 3px;
+  margin-bottom: 2rem;
+}
+.day-cell {
+  aspect-ratio: 1;
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5rem;
+  color: var(--muted);
+  font-family: var(--display);
+  position: relative;
+  cursor: default;
+  transition: all 0.1s;
+}
+.day-cell.complete { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.day-cell.partial  { background: var(--warn); border-color: var(--warn); color: var(--bg); }
+.day-cell.today    { border-color: var(--text); color: var(--text); }
+.day-cell.future   { opacity: 0.3; }
+
+/* per-habit streaks */
+.habit-progress-list { margin-bottom: 2rem; }
+.habit-progress-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+.habit-progress-name {
+  flex: 1;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.habit-mini-bar {
+  width: 120px;
+  height: 3px;
+  background: var(--border2);
+  position: relative;
+}
+.habit-mini-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.4s ease;
+}
+.habit-pct {
+  font-size: 0.7rem;
+  color: var(--muted);
+  min-width: 36px;
+  text-align: right;
+}
+
+/* journal history */
+.journal-history { }
+.journal-entry {
+  border: 1px solid var(--border2);
+  margin-bottom: 0.75rem;
+}
+.journal-entry-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border2);
+  cursor: pointer;
+}
+.journal-entry-day {
+  font-family: var(--display);
+  font-size: 1.1rem;
+  color: var(--accent);
+}
+.journal-entry-date {
+  font-size: 0.65rem;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.journal-entry-chevron { color: var(--muted); font-size: 0.7rem; transition: transform 0.2s; }
+.journal-entry.open .journal-entry-chevron { transform: rotate(180deg); }
+.journal-entry-body {
+  display: none;
+  padding: 1rem;
+  font-size: 0.8rem;
+  line-height: 1.8;
+  color: var(--text);
+}
+.journal-entry.open .journal-entry-body { display: block; }
+.journal-field-label {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+  margin-top: 0.75rem;
+}
+.journal-field-label:first-child { margin-top: 0; }
+
+/* ── WELCOME / SPLASH ─────────────────────── */
+.splash {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+}
+.splash::before {
+  content: '75';
+  position: absolute;
+  font-family: var(--display);
+  font-size: 40vw;
+  color: rgba(0,255,136,0.03);
+  pointer-events: none;
+  line-height: 1;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+}
+.splash-label {
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.splash-title {
+  font-family: var(--display);
+  font-size: clamp(4rem, 20vw, 9rem);
+  letter-spacing: 0.05em;
+  line-height: 0.9;
+  margin-bottom: 1.5rem;
+}
+.splash-sub {
+  font-size: 0.8rem;
+  color: var(--muted);
+  max-width: 360px;
+  line-height: 2;
+  margin-bottom: 2.5rem;
+}
+.splash-name-wrap {
+  width: 100%;
+  max-width: 340px;
+  margin-bottom: 1.5rem;
+}
+.splash-name-wrap input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-bottom: 2px solid var(--accent);
+  color: var(--text);
+  font-family: var(--display);
+  font-size: 1.5rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  padding: 0.75rem;
+  outline: none;
+}
+
+/* ── TOAST ────────────────────────────────── */
+.toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--accent);
+  color: var(--bg);
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  padding: 0.75rem 1.5rem;
+  z-index: 999;
+  transition: transform 0.3s ease;
+  pointer-events: none;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* ── UTILITIES ────────────────────────────── */
+.mt1 { margin-top: 0.5rem; }
+.mt2 { margin-top: 1rem; }
+.mt3 { margin-top: 1.5rem; }
+.mt4 { margin-top: 2rem; }
+.flex { display: flex; }
+.gap1 { gap: 0.5rem; }
+.hidden { display: none !important; }
+.text-accent { color: var(--accent); }
+.text-muted { color: var(--muted); }
+.divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 1.5rem 0;
+}
+
+@media (max-width: 480px) {
+  .progress-stats { grid-template-columns: repeat(3, 1fr); }
+  .stat-value { font-size: 1.8rem; }
+  .day-grid { grid-template-columns: repeat(10, 1fr); }
+  .habit-mini-bar { width: 70px; }
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ═══════════════════════════════════════════════════════
+//  TYPES (documented as JSDoc for TypeScript-equivalent clarity)
+// ═══════════════════════════════════════════════════════
+
+/**
+ * @typedef {{ id: string, name: string, goal: string }} Habit
+ * @typedef {{ habitId: string, done: boolean }} HabitCheck
+ * @typedef {{ day: number, date: string, checks: HabitCheck[], progress: string, lessons: string, completed: boolean }} DayEntry
+ * @typedef {{ userName: string, startDate: string, habits: Habit[], days: DayEntry[], onboardingDone: boolean }} AppState
+ */
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: StorageManager
+// ═══════════════════════════════════════════════════════
+class StorageManager {
+  /** @param {string} key */
+  constructor(key) {
+    this.key = key;
+  }
+
+  /** @returns {AppState|null} */
+  load() {
+    try {
+      const raw = localStorage.getItem(this.key);
+      return raw ? JSON.parse(raw) : null;
+    } catch {
+      return null;
+    }
+  }
+
+  /** @param {AppState} state */
+  save(state) {
+    try {
+      localStorage.setItem(this.key, JSON.stringify(state));
+    } catch (e) {
+      console.error('Storage save failed', e);
+    }
+  }
+
+  clear() {
+    localStorage.removeItem(this.key);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: HabitManager
+// ═══════════════════════════════════════════════════════
+class HabitManager {
+  /** @param {Habit[]} habits */
+  constructor(habits = []) {
+    this.habits = habits;
+  }
+
+  /** @returns {Habit[]} */
+  getAll() { return this.habits; }
+
+  /** @param {string} name @param {string} goal @returns {Habit} */
+  create(name, goal) {
+    return { id: crypto.randomUUID(), name: name.trim(), goal: goal.trim() };
+  }
+
+  /** @param {Habit[]} habits */
+  setAll(habits) { this.habits = habits; }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: DayTracker
+// ═══════════════════════════════════════════════════════
+class DayTracker {
+  /** @param {string} startDate @param {Habit[]} habits */
+  constructor(startDate, habits) {
+    this.startDate = new Date(startDate);
+    this.habits = habits;
+  }
+
+  /** @returns {number} current day number (1-75, or 0 if not started) */
+  getCurrentDayNumber() {
+    const now = new Date();
+    const diff = Math.floor((now - this.startDate) / 86400000);
+    return Math.min(Math.max(diff + 1, 1), 75);
+  }
+
+  /** @returns {string} today's ISO date string */
+  getTodayString() {
+    return new Date().toISOString().split('T')[0];
+  }
+
+  /** @param {DayEntry[]} days @returns {DayEntry} */
+  getTodayEntry(days) {
+    const today = this.getTodayString();
+    let entry = days.find(d => d.date === today);
+    if (!entry) {
+      entry = this.createEmptyEntry(this.getCurrentDayNumber(), today);
+    }
+    return entry;
+  }
+
+  /** @param {number} dayNum @param {string} date @returns {DayEntry} */
+  createEmptyEntry(dayNum, date) {
+    return {
+      day: dayNum,
+      date,
+      checks: this.habits.map(h => ({ habitId: h.id, done: false })),
+      progress: '',
+      lessons: '',
+      completed: false
+    };
+  }
+
+  /** @param {DayEntry} entry @returns {number} 0-100 */
+  getCompletionPercent(entry) {
+    if (!entry.checks.length) return 0;
+    const done = entry.checks.filter(c => c.done).length;
+    return Math.round((done / entry.checks.length) * 100);
+  }
+
+  /** @param {DayEntry} entry @returns {boolean} */
+  isFullyComplete(entry) {
+    return entry.checks.every(c => c.done);
+  }
+
+  /** @param {DayEntry[]} days @returns {number} */
+  getStreakCount(days) {
+    const today = this.getTodayString();
+    let streak = 0;
+    const sorted = [...days].sort((a, b) => b.date.localeCompare(a.date));
+    for (const d of sorted) {
+      if (d.date > today) continue;
+      if (d.completed) streak++;
+      else break;
+    }
+    return streak;
+  }
+
+  /** @param {DayEntry[]} days @param {string} habitId @returns {number} */
+  getHabitCompletionRate(days, habitId) {
+    const relevant = days.filter(d => d.checks.some(c => c.habitId === habitId));
+    if (!relevant.length) return 0;
+    const done = relevant.filter(d => d.checks.find(c => c.habitId === habitId)?.done).length;
+    return Math.round((done / relevant.length) * 100);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: ToastManager
+// ═══════════════════════════════════════════════════════
+class ToastManager {
+  constructor() {
+    this.el = document.getElementById('toast');
+    this.timeout = null;
+  }
+
+  /** @param {string} msg @param {number} duration */
+  show(msg, duration = 2500) {
+    this.el.textContent = msg;
+    this.el.classList.add('show');
+    clearTimeout(this.timeout);
+    this.timeout = setTimeout(() => this.el.classList.remove('show'), duration);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: OnboardingFlow
+// ═══════════════════════════════════════════════════════
+class OnboardingFlow {
+  /** @param {App} app */
+  constructor(app) {
+    this.app = app;
+    this.step = 0; // 0=welcome, 1=habits, 2=goals
+    this.tempHabits = Array(6).fill('');
+    this.tempGoals = Array(6).fill('');
+  }
+
+  render() {
+    return `
+      <div class="splash" id="onboard-splash" style="${this.step !== 0 ? 'display:none' : ''}">
+        <div class="splash-label">The Mental Toughness Challenge</div>
+        <div class="splash-title">75<br>HARD</div>
+        <div class="splash-sub">
+          75 days. 6 habits. No excuses.<br>
+          Track your progress, journal your journey,<br>and become unbreakable.
+        </div>
+        <div class="splash-name-wrap">
+          <input type="text" id="welcome-name" placeholder="YOUR NAME" maxlength="30" autocomplete="off">
+        </div>
+        <button class="btn" onclick="window._app.onboard.nextStep()">BEGIN →</button>
+      </div>
+
+      <div class="view onboard-step ${this.step === 1 ? 'active' : ''}" id="onboard-habits" style="${this.step !== 1 ? 'display:none' : ''}">
+        <div class="step-label">Step 1 of 2</div>
+        <div class="step-title">YOUR<br>6 HABITS</div>
+        <div class="step-sub">
+          Define the 6 daily habits you will commit to for 75 days.<br>
+          Be specific. Make them non-negotiable.
+        </div>
+        <div class="habit-fields" id="habit-fields">
+          ${Array(6).fill(0).map((_, i) => `
+            <div class="habit-field-row" id="hrow-${i}">
+              <div class="habit-num">${i + 1}</div>
+              <input
+                type="text"
+                placeholder="e.g. Drink 4L of water"
+                maxlength="60"
+                id="habit-input-${i}"
+                oninput="window._app.onboard.onHabitInput(${i}, this.value)"
+                value="${this.tempHabits[i] || ''}"
+              >
+            </div>
+          `).join('')}
+        </div>
+        <div class="mt3 flex gap1">
+          <button class="btn" onclick="window._app.onboard.nextStep()">NEXT →</button>
+        </div>
+      </div>
+
+      <div class="view onboard-step ${this.step === 2 ? 'active' : ''}" id="onboard-goals" style="${this.step !== 2 ? 'display:none' : ''}">
+        <div class="step-label">Step 2 of 2</div>
+        <div class="step-title">SET<br>YOUR GOALS</div>
+        <div class="step-sub">
+          For each habit, write a goal or target. This gives your daily effort meaning.<br>
+          You can be brief — even a single sentence.
+        </div>
+        <div id="goal-fields">
+          ${this.renderGoalFields()}
+        </div>
+        <div class="mt3 flex gap1">
+          <button class="btn-ghost btn" onclick="window._app.onboard.prevStep()">← BACK</button>
+          <button class="btn" onclick="window._app.onboard.finish()">START 75 HARD →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  renderGoalFields() {
+    return this.tempHabits
+      .map((name, i) => name.trim() ? `
+        <div class="goal-habit-block">
+          <div class="goal-habit-header">
+            <div class="goal-habit-num">${i + 1}</div>
+            <div class="goal-habit-name">${name}</div>
+          </div>
+          <textarea
+            placeholder="What is your goal for this habit?"
+            rows="2"
+            id="goal-input-${i}"
+            oninput="window._app.onboard.onGoalInput(${i}, this.value)"
+          >${this.tempGoals[i] || ''}</textarea>
+        </div>
+      ` : '').join('');
+  }
+
+  /** @param {number} i @param {string} val */
+  onHabitInput(i, val) {
+    this.tempHabits[i] = val;
+    const row = document.getElementById(`hrow-${i}`);
+    if (row) row.classList.toggle('filled', val.trim().length > 0);
+  }
+
+  /** @param {number} i @param {string} val */
+  onGoalInput(i, val) {
+    this.tempGoals[i] = val;
+  }
+
+  nextStep() {
+    if (this.step === 0) {
+      const nameEl = document.getElementById('welcome-name');
+      const name = nameEl?.value?.trim();
+      if (!name) { this.app.toast.show('// ENTER YOUR NAME FIRST'); return; }
+      this.app.state.userName = name;
+      this.step = 1;
+      this.app.render();
+    } else if (this.step === 1) {
+      // sync inputs
+      for (let i = 0; i < 6; i++) {
+        const el = document.getElementById(`habit-input-${i}`);
+        if (el) this.tempHabits[i] = el.value;
+      }
+      const filled = this.tempHabits.filter(h => h.trim()).length;
+      if (filled < 2) { this.app.toast.show('// ADD AT LEAST 2 HABITS'); return; }
+      this.step = 2;
+      this.app.render();
+    }
+  }
+
+  prevStep() {
+    if (this.step > 0) { this.step--; this.app.render(); }
+  }
+
+  finish() {
+    // sync goal inputs
+    for (let i = 0; i < 6; i++) {
+      const el = document.getElementById(`goal-input-${i}`);
+      if (el) this.tempGoals[i] = el.value;
+    }
+    const habits = this.tempHabits
+      .map((name, i) => name.trim()
+        ? this.app.habitManager.create(name, this.tempGoals[i] || '')
+        : null)
+      .filter(Boolean);
+
+    this.app.habitManager.setAll(habits);
+    this.app.state.habits = habits;
+    this.app.state.startDate = new Date().toISOString().split('T')[0];
+    this.app.state.onboardingDone = true;
+    this.app.dayTracker = new DayTracker(this.app.state.startDate, habits);
+    this.app.save();
+    this.app.toast.show('// 75 HARD BEGINS NOW. LET\'S GO.');
+    this.app.currentTab = 'today';
+    this.app.render();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: TodayView
+// ═══════════════════════════════════════════════════════
+class TodayView {
+  /** @param {App} app */
+  constructor(app) { this.app = app; }
+
+  render() {
+    const { state, dayTracker } = this.app;
+    const entry = dayTracker.getTodayEntry(state.days);
+    const pct = dayTracker.getCompletionPercent(entry);
+    const dayNum = dayTracker.getCurrentDayNumber();
+    const dateStr = new Date().toLocaleDateString('en-GB', { weekday:'long', day:'numeric', month:'long' });
+
+    return `
+      <div class="view">
+        <div class="today-header">
+          <div class="today-date">${dateStr}</div>
+          <div class="today-title">DAY <span>${dayNum}</span></div>
+        </div>
+
+        <div class="completion-bar-wrap">
+          <div class="completion-bar">
+            <div class="completion-bar-fill" style="width:${pct}%"></div>
+          </div>
+          <div class="completion-pct">${pct}%</div>
+        </div>
+
+        <div class="habit-list" id="habit-list">
+          ${state.habits.map(habit => {
+            const check = entry.checks.find(c => c.habitId === habit.id);
+            const done = check?.done || false;
+            return `
+              <div class="habit-item ${done ? 'done' : ''}" onclick="window._app.todayView.toggleHabit('${habit.id}')">
+                <div class="habit-check">${done ? '✓' : ''}</div>
+                <div>
+                  <div class="habit-item-name">${habit.name}</div>
+                  ${habit.goal ? `<div class="habit-item-goal">Goal: ${habit.goal}</div>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="journal-section">
+          <div class="section-label">// Daily Journal</div>
+          <div class="journal-fields">
+            <div class="field">
+              <label>Progress Made Today</label>
+              <textarea
+                id="journal-progress"
+                rows="4"
+                placeholder="What did you accomplish? How did each habit go?"
+              >${entry.progress || ''}</textarea>
+            </div>
+            <div class="field">
+              <label>Lessons Learned</label>
+              <textarea
+                id="journal-lessons"
+                rows="3"
+                placeholder="What would you do differently? What did you discover?"
+              >${entry.lessons || ''}</textarea>
+            </div>
+            <button class="btn" onclick="window._app.todayView.saveDay()">SAVE DAY →</button>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  /** @param {string} habitId */
+  toggleHabit(habitId) {
+    const { state, dayTracker } = this.app;
+    const today = dayTracker.getTodayString();
+    let entry = state.days.find(d => d.date === today);
+    if (!entry) {
+      entry = dayTracker.getTodayEntry(state.days);
+      state.days.push(entry);
+    }
+    const check = entry.checks.find(c => c.habitId === habitId);
+    if (check) check.done = !check.done;
+    entry.completed = dayTracker.isFullyComplete(entry);
+    this.app.save();
+    // Re-render just the habit list and bar
+    const pct = dayTracker.getCompletionPercent(entry);
+    const listEl = document.getElementById('habit-list');
+    const barEl = document.querySelector('.completion-bar-fill');
+    const pctEl = document.querySelector('.completion-pct');
+    if (barEl) barEl.style.width = pct + '%';
+    if (pctEl) pctEl.textContent = pct + '%';
+    if (listEl) listEl.innerHTML = this.app.state.habits.map(habit => {
+      const c = entry.checks.find(x => x.habitId === habit.id);
+      const done = c?.done || false;
+      return `
+        <div class="habit-item ${done ? 'done' : ''}" onclick="window._app.todayView.toggleHabit('${habit.id}')">
+          <div class="habit-check">${done ? '✓' : ''}</div>
+          <div>
+            <div class="habit-item-name">${habit.name}</div>
+            ${habit.goal ? `<div class="habit-item-goal">Goal: ${habit.goal}</div>` : ''}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    if (pct === 100) this.app.toast.show('// ALL HABITS COMPLETE. OUTSTANDING.');
+  }
+
+  saveDay() {
+    const { state, dayTracker } = this.app;
+    const today = dayTracker.getTodayString();
+    let entry = state.days.find(d => d.date === today);
+    if (!entry) {
+      entry = dayTracker.getTodayEntry(state.days);
+      state.days.push(entry);
+    }
+    const progressEl = document.getElementById('journal-progress');
+    const lessonsEl  = document.getElementById('journal-lessons');
+    if (progressEl) entry.progress = progressEl.value;
+    if (lessonsEl)  entry.lessons  = lessonsEl.value;
+    entry.completed = dayTracker.isFullyComplete(entry);
+    this.app.save();
+    this.app.toast.show('// DAY SAVED.');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: ProgressView
+// ═══════════════════════════════════════════════════════
+class ProgressView {
+  /** @param {App} app */
+  constructor(app) { this.app = app; }
+
+  render() {
+    const { state, dayTracker } = this.app;
+    const days = state.days;
+    const dayNum = dayTracker.getCurrentDayNumber();
+    const streak = dayTracker.getStreakCount(days);
+    const completeDays = days.filter(d => d.completed).length;
+    const remaining = 75 - dayNum;
+
+    return `
+      <div class="view">
+        <div class="step-label">// Overview</div>
+        <div class="step-title" style="font-size:2.5rem; margin-bottom:1.5rem;">PROGRESS</div>
+
+        <div class="progress-stats">
+          <div class="stat-box">
+            <div class="stat-value">${dayNum}</div>
+            <div class="stat-label">Day</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">${streak}</div>
+            <div class="stat-label">Streak</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-value">${remaining > 0 ? remaining : 0}</div>
+            <div class="stat-label">Left</div>
+          </div>
+        </div>
+
+        <div class="grid-label">// 75-Day Map</div>
+        <div class="day-grid">
+          ${Array(75).fill(0).map((_, i) => {
+            const d = i + 1;
+            const entry = days.find(x => x.day === d);
+            const pct = entry ? dayTracker.getCompletionPercent(entry) : 0;
+            let cls = 'future';
+            if (d < dayNum)  cls = entry?.completed ? 'complete' : (pct > 0 ? 'partial' : '');
+            if (d === dayNum) cls = 'today';
+            return `<div class="day-cell ${cls}" title="Day ${d}">${d}</div>`;
+          }).join('')}
+        </div>
+
+        <div class="section-label">// Habit Completion Rates</div>
+        <div class="habit-progress-list">
+          ${state.habits.map(h => {
+            const rate = dayTracker.getHabitCompletionRate(days, h.id);
+            return `
+              <div class="habit-progress-item">
+                <div class="habit-progress-name">${h.name}</div>
+                <div class="habit-mini-bar">
+                  <div class="habit-mini-fill" style="width:${rate}%"></div>
+                </div>
+                <div class="habit-pct">${rate}%</div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <hr class="divider">
+        <div class="section-label">// Journal History</div>
+        <div class="journal-history">
+          ${days.length === 0
+            ? `<div class="text-muted" style="font-size:0.8rem; padding:1rem 0;">No entries yet. Complete your first day to see it here.</div>`
+            : [...days]
+                .filter(d => d.progress || d.lessons)
+                .sort((a, b) => b.date.localeCompare(a.date))
+                .map(d => `
+                  <div class="journal-entry" id="je-${d.day}">
+                    <div class="journal-entry-header" onclick="window._app.progressView.toggleEntry(${d.day})">
+                      <div>
+                        <div class="journal-entry-day">DAY ${d.day}</div>
+                        <div class="journal-entry-date">${new Date(d.date + 'T12:00:00').toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' })}</div>
+                      </div>
+                      <div class="journal-entry-chevron">▼</div>
+                    </div>
+                    <div class="journal-entry-body">
+                      ${d.progress ? `
+                        <div class="journal-field-label">Progress</div>
+                        <div>${d.progress}</div>
+                      ` : ''}
+                      ${d.lessons ? `
+                        <div class="journal-field-label">Lessons</div>
+                        <div>${d.lessons}</div>
+                      ` : ''}
+                    </div>
+                  </div>
+                `).join('')
+          }
+        </div>
+
+        <hr class="divider">
+        <button class="btn btn-danger" onclick="window._app.resetApp()">RESET ALL DATA</button>
+      </div>
+    `;
+  }
+
+  /** @param {number} dayNum */
+  toggleEntry(dayNum) {
+    const el = document.getElementById(`je-${dayNum}`);
+    if (el) el.classList.toggle('open');
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  CLASS: App  (main orchestrator)
+// ═══════════════════════════════════════════════════════
+class App {
+  constructor() {
+    this.storage      = new StorageManager('75hard_state');
+    this.toast        = new ToastManager();
+    this.currentTab   = 'today';
+
+    /** @type {AppState} */
+    this.state = this.storage.load() || {
+      userName: '',
+      startDate: '',
+      habits: [],
+      days: [],
+      onboardingDone: false
+    };
+
+    this.habitManager = new HabitManager(this.state.habits);
+    this.dayTracker   = this.state.startDate
+      ? new DayTracker(this.state.startDate, this.state.habits)
+      : null;
+
+    this.onboard      = new OnboardingFlow(this);
+    this.todayView    = new TodayView(this);
+    this.progressView = new ProgressView(this);
+
+    // expose globally for inline handlers
+    window._app = this;
+  }
+
+  save() {
+    this.storage.save(this.state);
+  }
+
+  render() {
+    const root = document.getElementById('app');
+
+    if (!this.state.onboardingDone) {
+      root.innerHTML = this.onboard.render();
+      return;
+    }
+
+    const dayNum = this.dayTracker?.getCurrentDayNumber() || 1;
+    const name   = this.state.userName;
+
+    root.innerHTML = `
+      <header class="app-header">
+        <div class="header-logo">75H</div>
+        <div class="header-day">
+          ${name ? name.toUpperCase() : ''}
+          <span>DAY ${dayNum}/75</span>
+        </div>
+      </header>
+      <nav class="tab-nav">
+        <button class="tab-btn ${this.currentTab === 'today' ? 'active' : ''}"
+          onclick="window._app.switchTab('today')">// Today</button>
+        <button class="tab-btn ${this.currentTab === 'progress' ? 'active' : ''}"
+          onclick="window._app.switchTab('progress')">// Progress</button>
+      </nav>
+      <div id="tab-content"></div>
+    `;
+
+    this.renderTab();
+  }
+
+  renderTab() {
+    const content = document.getElementById('tab-content');
+    if (!content) return;
+    if (this.currentTab === 'today') {
+      content.innerHTML = this.todayView.render();
+    } else {
+      content.innerHTML = this.progressView.render();
+    }
+  }
+
+  /** @param {'today'|'progress'} tab */
+  switchTab(tab) {
+    this.currentTab = tab;
+    // update tab buttons
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    const idx = tab === 'today' ? 0 : 1;
+    document.querySelectorAll('.tab-btn')[idx]?.classList.add('active');
+    // render content
+    this.renderTab();
+  }
+
+  resetApp() {
+    if (!confirm('Reset ALL 75 Hard data? This cannot be undone.')) return;
+    this.storage.clear();
+    location.reload();
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════════
+const app = new App();
+app.render();
+
+// ── PWA: Register service worker ─────────────────────
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js')
+      .then(reg => console.log('[75Hard] SW registered:', reg.scope))
+      .catch(err => console.warn('[75Hard] SW failed:', err));
+  });
+}
+
+// ── PWA: Request notification permission (after 4s delay) ──
+window.addEventListener('load', () => {
+  setTimeout(async () => {
+    if (!('Notification' in window)) return;
+    if (Notification.permission === 'granted') return;
+    if (Notification.permission === 'denied') return;
+    await Notification.requestPermission();
+  }, 4000);
+});
+</script>
+</body>
+</html>
